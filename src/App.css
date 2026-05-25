@@ -1,38 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Playfair+Display:wght@700&display=swap");
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  position: relative;
+  overflow: hidden;
+  font-family: "Outfit", sans-serif;
 }
 
-.App-link {
-  color: #61dafb;
+.app-background {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 45%, #24243e 100%);
+  z-index: -2;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.app-background::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.35), transparent 70%);
+  top: -80px;
+  right: -60px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.app-background::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(78, 205, 196, 0.3), transparent 70%);
+  bottom: -100px;
+  left: -80px;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    transform: translateY(24px);
+  }
+}
+
+.app-container {
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+
+.app-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ffecd2, #fcb69f, #a8edea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.02em;
+}
+
+.featured-badge {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.5em 1em;
+  border-radius: 50px;
+}
+
+.product-card {
+  max-width: 640px;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 1.25rem !important;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35) !important;
+}
+
+.card-accent {
+  height: 6px;
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+}
+
+.product-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 576px) {
+  .product-layout {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+  }
+}
+
+.product-image-wrap {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(48, 43, 99, 0.2);
+}
+
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.04);
+}
+
+.product-details {
+  text-align: left;
+}
+
+.product-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 0.75rem;
+}
+
+.product-price {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #e94560;
+  margin-bottom: 1rem;
+}
+
+.price-label {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #6c757d;
+  margin-right: 0.35rem;
+}
+
+.product-description {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #495057;
+  margin-bottom: 0;
+}
+
+.greeting-section {
+  padding: 1.5rem;
+}
+
+.greeting-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  animation: pulse-ring 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 237, 234, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(168, 237, 234, 0);
   }
 }
